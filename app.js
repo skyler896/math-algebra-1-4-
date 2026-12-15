@@ -863,7 +863,18 @@
       + '<a class="act-btn" href="assets/textbook.pdf#page=' + escHtml(it.page) + '" target="_blank" rel="noopener">打开 PDF</a>'
       + '</div></header>';
 
-    html += '<section class="detail-block"><h2>' + (isProblem(it) ? '题目' : '命题') + '</h2>' + renderRich(it.statement) + '</section>';
+    if (it.uncertain || Number(it.chapter) >= 5) {
+      const p0 = Number(it.page), p1 = Number(it.pageEnd || it.page);
+      html += '<section class="detail-block"><h2>教材原页</h2>';
+      for (let pn = p0; pn <= p1; pn++) {
+        html += '<a class="ocr-page" href="#" data-page="' + pn + '" data-title="' + escHtml(it.label) + '">'
+          + '<img src="assets/pages/p' + pad3(pn) + '.jpg" alt="' + escHtml(it.label) + ' 教材第 ' + (pn-10) + ' 页" loading="eager"></a>';
+      }
+      html += '<div class="small muted" style="margin-top:8px">点击原页可放大。数学公式、矩阵和符号以教材原页为准。</div></section>';
+      html += '<section class="detail-block"><details class="fold"><summary>OCR 文字（仅供搜索，公式可能有误）</summary><div class="fold-body">' + renderRich(it.statement) + '</div></details></section>';
+    } else {
+      html += '<section class="detail-block"><h2>' + (isProblem(it) ? '题目' : '命题') + '</h2>' + renderRich(it.statement) + '</section>';
+    }
     if (it.solution) {
       html += '<section class="detail-block proof-block"><h2>解答</h2>' + renderRich(it.solution) + '</section>';
     }
