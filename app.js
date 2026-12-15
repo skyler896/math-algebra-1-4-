@@ -863,7 +863,7 @@
       + '<a class="act-btn" href="assets/textbook.pdf#page=' + escHtml(it.page) + '" target="_blank" rel="noopener">打开 PDF</a>'
       + '</div></header>';
 
-    if (it.uncertain || Number(it.chapter) >= 5) {
+    if (it.uncertain) {
       const p0 = Number(it.page), p1 = Number(it.pageEnd || it.page);
       html += '<section class="detail-block"><h2>教材原页</h2>';
       for (let pn = p0; pn <= p1; pn++) {
